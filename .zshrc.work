@@ -40,6 +40,21 @@ function mata {
   echo process sucessfully killed in port $1
 }
 
+# oh-my-zsh (installed by install-macos-work.sh; skipped if absent).
+# Loaded after brew/pnpm so its compinit sees the full PATH.
+if [ -d "$HOME/.oh-my-zsh" ]; then
+  export ZSH="$HOME/.oh-my-zsh"
+  ZSH_THEME="robbyrussell"
+  plugins=(node)
+  source "$ZSH/oh-my-zsh.sh"
+fi
+
+# z (pinned copy of rupa/z, see install-macos-work.sh)
+[ -f "$HOME/z.sh" ] && . "$HOME/z.sh"
+
+# atuin (brew)
+command -v atuin >/dev/null && eval "$(atuin init zsh)"
+
 # hyperinator (Hyper layout plugin) loader.
 # The plugin's own bin/hyperinator is broken (requires js-yaml, which it never
 # installs) and assumes a v3 config path, so we reimplement its one job: print

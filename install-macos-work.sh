@@ -66,6 +66,36 @@ else
   echo "skipped: no npm (see nvm step)"
 fi
 
+step "oh-my-zsh, z, atuin"
+if [ -d "$HOME/.oh-my-zsh" ]; then
+  echo "oh-my-zsh: already installed"
+else
+  # KEEP_ZSHRC: never touch the company ~/.zshrc.
+  RUNZSH=no CHSH=no KEEP_ZSHRC=yes sh -c \
+    "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended \
+    || fail "oh-my-zsh"
+fi
+# z.sh pinned to a reviewed commit (not master), so upstream changes can't
+# land in every new shell unreviewed.
+Z_SHA=d37a763a6a30e1b32766fecc3b8ffd6127f8a0fd
+if [ -f "$HOME/z.sh" ]; then
+  echo "z.sh: already installed"
+else
+  curl -fsSL -o "$HOME/z.sh" "https://raw.githubusercontent.com/rupa/z/$Z_SHA/z.sh" || fail "z.sh"
+fi
+if have atuin; then
+  echo "atuin: already installed"
+else
+  for b in /opt/homebrew/bin/brew /usr/local/bin/brew; do
+    [ -x "$b" ] && eval "$("$b" shellenv)" && break
+  done
+  if have brew; then
+    brew install atuin || fail "brew install atuin"
+  else
+    echo "skipped atuin: no homebrew (see homebrew step)"
+  fi
+fi
+
 step "zshrc (append only)"
 cp "$DOTFILES/.zshrc.work" "$HOME/.zshrc.work" || fail "copy .zshrc.work"
 HOOK='[ -f "$HOME/.zshrc.work" ] && source "$HOME/.zshrc.work"'
