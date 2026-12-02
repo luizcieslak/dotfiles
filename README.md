@@ -15,6 +15,11 @@ Files added:
   React Native toolchain (JDK 17, Android SDK + emulator, watchman, CocoaPods,
   Xcode checks). Safe to re-run; steps needing your password or Apple ID are
   printed at the end with the command to run.
+- install-macos-work.sh (work laptop, macOS): only checks Xcode, Homebrew and
+  nvm (expected to be set up by IT), installs pnpm + safe-chain, appends one
+  line to the existing `~/.zshrc` that sources `~/.zshrc.work` (backup saved
+  first, never overwritten), and runs `copy.sh --work`, which copies only the
+  Hyper config and skills.
 - Claude Code config (`.claude/settings.json` + hand-authored skills)
 
 ## Skills

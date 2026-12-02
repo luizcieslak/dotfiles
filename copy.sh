@@ -1,6 +1,11 @@
 #!/bin/sh
 # Works on Ubuntu and macOS. Safe to re-run.
+# Usage: copy.sh          personal machine: everything
+#        copy.sh --work   work laptop: only Hyper config and skills
 cd "$(dirname "$0")" || exit 1
+
+WORK=0
+[ "$1" = --work ] && WORK=1
 
 # Copy $1 to $2 only if $2 doesn't exist yet (keeps machine-local config).
 copy_if_missing() {
@@ -26,7 +31,15 @@ backup_dir() {
   echo "backed up: $_bd_dir -> $_bd_bak/"
 }
 
-cp .zshrc ~/.zshrc
+# --- personal only: shell, ssl, Claude settings ---
+if [ "$WORK" = 0 ]; then
+  cp .zshrc ~/.zshrc
+  cp ssl.conf ~/.ssl.conf
+  mkdir -p ~/.claude
+  copy_if_missing .claude/settings.json ~/.claude/settings.json
+fi
+
+# --- Hyper ---
 case "$(uname)" in
   Darwin) HYPER_DIR="$HOME/Library/Application Support/Hyper" ;;
   *) HYPER_DIR="$HOME/.config/Hyper" ;;
@@ -35,13 +48,12 @@ mkdir -p "$HYPER_DIR"
 cp hyper.json "$HYPER_DIR/hyper.json"
 mkdir -p ~/.hyperinator
 cp .hyperinator/*.yml ~/.hyperinator/
-cp ssl.conf  ~/.ssl.conf
 
-# Claude Code config + hand-authored skills.
-# (The plugin-sourced skills like backpressured are reinstalled from the
-# marketplace declared in settings.json, so they are not tracked here.)
+# --- skills ---
+# Hand-authored Claude Code skills. (The plugin-sourced skills like
+# backpressured are reinstalled from the marketplace declared in
+# settings.json, so they are not tracked here.)
 mkdir -p ~/.claude/skills
-copy_if_missing .claude/settings.json ~/.claude/settings.json
 cp -r .claude/skills/. ~/.claude/skills/
 
 # Codex config (config.toml, rules) is machine-specific (trusted project

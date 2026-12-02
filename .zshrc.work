@@ -1,0 +1,65 @@
+# Work-laptop additions, sourced from the existing ~/.zshrc by one guarded
+# line that install-macos-work.sh appends. The company .zshrc stays as-is:
+# nvm, brew and anything IT-managed are left alone here.
+# Source of truth: dotfiles/.zshrc.work (re-run install-macos-work.sh to update).
+
+# brew: only if nothing earlier (.zprofile / company .zshrc) loaded it yet
+if [ -z "$HOMEBREW_PREFIX" ]; then
+  for _brew in /opt/homebrew/bin/brew /usr/local/bin/brew; do
+    if [ -x "$_brew" ]; then
+      eval "$("$_brew" shellenv)"
+      break
+    fi
+  done
+  unset _brew
+fi
+
+# pnpm global bin dir (pnpm itself is installed into nvm's node)
+export PNPM_HOME="$HOME/Library/pnpm"
+case ":$PATH:" in
+  *":$PNPM_HOME:"*) ;;
+  *) export PATH="$PNPM_HOME:$PATH" ;;
+esac
+
+# pnpm aliases
+alias pi="pnpm i"
+alias ppd="pnpm i && pnpm dev"
+alias pd="pnpm dev"
+alias pb="pnpm build"
+alias ps="pnpm start"
+alias pts="pnpm ts:watch"
+alias pf="pnpm format"
+alias pt="pnpm test"
+alias ptc="pnpm test:coverage"
+alias ptw="pnpm test:watch"
+alias pc="pnpm clean"
+alias pz="pnpm zip"
+
+function mata {
+  sudo kill -9 $(lsof -t -i:"$1")
+  echo process sucessfully killed in port $1
+}
+
+# hyperinator (Hyper layout plugin) loader.
+# The plugin's own bin/hyperinator is broken (requires js-yaml, which it never
+# installs) and assumes a v3 config path, so we reimplement its one job: print
+# the marker line that the plugin's Hyper-side middleware watches for.
+hyperinator() {
+  if [ "$1" != "load" ] || [ -z "$2" ]; then
+    echo "usage: hyperinator load <name>" >&2
+    return 1
+  fi
+  local cfg="$HOME/.hyperinator/$2.yml"
+  if [ ! -f "$cfg" ]; then
+    echo "hyperinator: no config at $cfg" >&2
+    return 1
+  fi
+  # The plugin only matches the marker on the FIRST line of a terminal-output
+  # chunk (data.split('\n')[0]). Clear the screen first (separate write), then
+  # sleep so the marker arrives as the first line of its own fresh chunk.
+  clear
+  sleep 0.15
+  print "[hyperinator config: $cfg]"
+}
+
+# safe-chain is NOT sourced here: `safe-chain setup` adds its own line to ~/.zshrc.
