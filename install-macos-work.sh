@@ -119,6 +119,17 @@ else
   echo "skipped aws cli: no homebrew (see homebrew step)"
 fi
 
+step "docker desktop"
+# The cask asks for sudo, so it is left to you when there is no terminal to ask in.
+if [ -d /Applications/Docker.app ] || have docker; then
+  echo "already installed"
+elif have brew && sudo -n true 2>/dev/null; then
+  brew install --cask docker-desktop || fail "brew install --cask docker-desktop"
+else
+  todo "install Docker Desktop (needs your password), then open it once to accept its terms:
+      brew install --cask docker-desktop && open -a Docker"
+fi
+
 step "zshrc (append only)"
 cp "$DOTFILES/.zshrc.work" "$HOME/.zshrc.work" || fail "copy .zshrc.work"
 HOOK='[ -f "$HOME/.zshrc.work" ] && source "$HOME/.zshrc.work"'

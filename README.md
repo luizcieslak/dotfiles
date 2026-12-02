@@ -18,7 +18,7 @@ Files added:
 - install-macos-work.sh (work laptop, macOS): only checks Xcode, Homebrew and
   nvm (expected to be set up by IT), installs pnpm + safe-chain, oh-my-zsh
   (without touching the company `.zshrc`), z.sh (pinned to a reviewed commit), Miniforge (conda)
-  atuin and the AWS CLI (brew), appends one line to the existing `~/.zshrc` that sources `~/.zshrc.work` (backup saved
+  atuin, the AWS CLI and Docker Desktop (brew), appends one line to the existing `~/.zshrc` that sources `~/.zshrc.work` (backup saved
   first, never overwritten), and runs `copy.sh --work`, which copies only the
   Hyper config and skills.
 - Claude Code config (`.claude/settings.json` + hand-authored skills)
