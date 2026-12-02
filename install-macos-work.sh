@@ -96,6 +96,20 @@ else
   fi
 fi
 
+step "conda (miniforge)"
+if [ -x "$HOME/miniforge3/bin/conda" ] || [ -x "$HOME/miniconda3/bin/conda" ] || [ -x "$HOME/anaconda3/bin/conda" ] || have conda; then
+  echo "already installed"
+else
+  # User-local install, no password needed.
+  tmp=$(mktemp -d)
+  if ! { curl -fsSL -o "$tmp/miniforge.sh" \
+           "https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-MacOSX-$(uname -m).sh" \
+         && bash "$tmp/miniforge.sh" -b -p "$HOME/miniforge3"; }; then
+    fail "miniforge"
+  fi
+  rm -rf "$tmp"
+fi
+
 step "zshrc (append only)"
 cp "$DOTFILES/.zshrc.work" "$HOME/.zshrc.work" || fail "copy .zshrc.work"
 HOOK='[ -f "$HOME/.zshrc.work" ] && source "$HOME/.zshrc.work"'

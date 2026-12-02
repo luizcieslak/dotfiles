@@ -55,6 +55,23 @@ fi
 # atuin (brew)
 command -v atuin >/dev/null && eval "$(atuin init zsh)"
 
+# conda (miniforge, miniconda or anaconda, whichever is installed)
+for _conda in "$HOME/miniforge3" "$HOME/miniconda3" "$HOME/anaconda3"; do
+  if [ -x "$_conda/bin/conda" ]; then
+    __conda_setup="$("$_conda/bin/conda" 'shell.zsh' 'hook' 2> /dev/null)"
+    if [ $? -eq 0 ]; then
+      eval "$__conda_setup"
+    elif [ -f "$_conda/etc/profile.d/conda.sh" ]; then
+      . "$_conda/etc/profile.d/conda.sh"
+    else
+      export PATH="$_conda/bin:$PATH"
+    fi
+    unset __conda_setup
+    break
+  fi
+done
+unset _conda
+
 # hyperinator (Hyper layout plugin) loader.
 # The plugin's own bin/hyperinator is broken (requires js-yaml, which it never
 # installs) and assumes a v3 config path, so we reimplement its one job: print
