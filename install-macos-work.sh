@@ -110,6 +110,15 @@ else
   rm -rf "$tmp"
 fi
 
+step "aws cli"
+if have aws; then
+  echo "already installed: $(aws --version 2>&1)"
+elif have brew; then
+  brew install awscli || fail "brew install awscli"
+else
+  echo "skipped aws cli: no homebrew (see homebrew step)"
+fi
+
 step "zshrc (append only)"
 cp "$DOTFILES/.zshrc.work" "$HOME/.zshrc.work" || fail "copy .zshrc.work"
 HOOK='[ -f "$HOME/.zshrc.work" ] && source "$HOME/.zshrc.work"'
