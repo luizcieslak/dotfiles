@@ -1,0 +1,97 @@
+# Work-laptop additions, sourced from the existing ~/.zshrc by one guarded
+# line that install-macos-work.sh appends. The company .zshrc stays as-is:
+# nvm, brew and anything IT-managed are left alone here.
+# Source of truth: dotfiles/.zshrc.work (re-run install-macos-work.sh to update).
+
+# brew: only if nothing earlier (.zprofile / company .zshrc) loaded it yet
+if [ -z "$HOMEBREW_PREFIX" ]; then
+  for _brew in /opt/homebrew/bin/brew /usr/local/bin/brew; do
+    if [ -x "$_brew" ]; then
+      eval "$("$_brew" shellenv)"
+      break
+    fi
+  done
+  unset _brew
+fi
+
+# pnpm global bin dir (pnpm itself is installed into nvm's node)
+export PNPM_HOME="$HOME/Library/pnpm"
+case ":$PATH:" in
+  *":$PNPM_HOME:"*) ;;
+  *) export PATH="$PNPM_HOME:$PATH" ;;
+esac
+
+# pnpm aliases
+alias pi="pnpm i"
+alias ppd="pnpm i && pnpm dev"
+alias pd="pnpm dev"
+alias pb="pnpm build"
+alias ps="pnpm start"
+alias pts="pnpm ts:watch"
+alias pf="pnpm format"
+alias pt="pnpm test"
+alias ptc="pnpm test:coverage"
+alias ptw="pnpm test:watch"
+alias pc="pnpm clean"
+alias pz="pnpm zip"
+
+function mata {
+  sudo kill -9 $(lsof -t -i:"$1")
+  echo process sucessfully killed in port $1
+}
+
+# oh-my-zsh (installed by install-macos-work.sh; skipped if absent).
+# Loaded after brew/pnpm so its compinit sees the full PATH.
+if [ -d "$HOME/.oh-my-zsh" ]; then
+  export ZSH="$HOME/.oh-my-zsh"
+  ZSH_THEME="robbyrussell"
+  plugins=(node)
+  source "$ZSH/oh-my-zsh.sh"
+fi
+
+# z (pinned copy of rupa/z, see install-macos-work.sh)
+[ -f "$HOME/z.sh" ] && . "$HOME/z.sh"
+
+# atuin (brew)
+command -v atuin >/dev/null && eval "$(atuin init zsh)"
+
+# conda (miniforge, miniconda or anaconda, whichever is installed)
+for _conda in "$HOME/miniforge3" "$HOME/miniconda3" "$HOME/anaconda3"; do
+  if [ -x "$_conda/bin/conda" ]; then
+    __conda_setup="$("$_conda/bin/conda" 'shell.zsh' 'hook' 2> /dev/null)"
+    if [ $? -eq 0 ]; then
+      eval "$__conda_setup"
+    elif [ -f "$_conda/etc/profile.d/conda.sh" ]; then
+      . "$_conda/etc/profile.d/conda.sh"
+    else
+      export PATH="$_conda/bin:$PATH"
+    fi
+    unset __conda_setup
+    break
+  fi
+done
+unset _conda
+
+# hyperinator (Hyper layout plugin) loader.
+# The plugin's own bin/hyperinator is broken (requires js-yaml, which it never
+# installs) and assumes a v3 config path, so we reimplement its one job: print
+# the marker line that the plugin's Hyper-side middleware watches for.
+hyperinator() {
+  if [ "$1" != "load" ] || [ -z "$2" ]; then
+    echo "usage: hyperinator load <name>" >&2
+    return 1
+  fi
+  local cfg="$HOME/.hyperinator/$2.yml"
+  if [ ! -f "$cfg" ]; then
+    echo "hyperinator: no config at $cfg" >&2
+    return 1
+  fi
+  # The plugin only matches the marker on the FIRST line of a terminal-output
+  # chunk (data.split('\n')[0]). Clear the screen first (separate write), then
+  # sleep so the marker arrives as the first line of its own fresh chunk.
+  clear
+  sleep 0.15
+  print "[hyperinator config: $cfg]"
+}
+
+# safe-chain is NOT sourced here: `safe-chain setup` adds its own line to ~/.zshrc.
