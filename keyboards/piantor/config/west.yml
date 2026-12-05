@@ -9,7 +9,7 @@ manifest:
       remote: zmkfirmware
       revision: v0.3
       import: app/west.yml
-    # Board definitions for the Corne Choc Pro BT (and its sharp_mip display shield)
+    # Board definitions for the Piantor Pro BT (and its sharp_mip display shield)
     - name: zmk-config
       remote: keebart
       revision: 98c5a1181ff7db1f480f684f714126922d55b8f0
