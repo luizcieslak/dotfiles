@@ -1,0 +1,17 @@
+# Keebart Piantor Pro BT, 6-column. Mirrors Keebart/zmk-config's build.yaml.
+include:
+  - board: piantor_pro_bt_left
+    shield: sharp_mip
+    snippet: studio-rpc-usb-uart
+    cmake-args: -DCONFIG_ZMK_STUDIO=y
+    artifact-name: piantor_pro_bt_left
+  - board: piantor_pro_bt_right
+    shield: sharp_mip
+    snippet: studio-rpc-usb-uart
+    artifact-name: piantor_pro_bt_right
+  - board: piantor_pro_bt_left
+    shield: settings_reset
+    snippet: studio-rpc-usb-uart
+  - board: piantor_pro_bt_right
+    shield: settings_reset
+    snippet: studio-rpc-usb-uart

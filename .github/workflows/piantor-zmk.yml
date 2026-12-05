@@ -1,0 +1,19 @@
+name: Piantor ZMK firmware
+
+on:
+  push:
+    paths:
+      - "piantor-zmk/**"
+      - ".github/workflows/piantor-zmk.yml"
+  pull_request:
+    paths:
+      - "piantor-zmk/**"
+      - ".github/workflows/piantor-zmk.yml"
+  workflow_dispatch:
+
+jobs:
+  build:
+    uses: zmkfirmware/zmk/.github/workflows/build-user-config.yml@v0.3
+    with:
+      build_matrix_path: piantor-zmk/build.yaml
+      config_path: piantor-zmk
