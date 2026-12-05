@@ -1,8 +1,8 @@
 # Piantor Pro BT (Keebart, ZMK)
 
-ZMK config for the [Keebart Piantor Pro BT](https://keebart.com/products/piantor-wireless) (42 keys, 6 columns). It uses the board definitions from [Keebart/zmk-config](https://github.com/Keebart/zmk-config), pinned in `config/west.yml`.
+ZMK config for the [Keebart Piantor Pro BT](https://keebart.com/products/piantor-wireless) (42 keys, 6 columns). It uses the board definitions from [Keebart/zmk-config](https://github.com/Keebart/zmk-config), pinned in `west.yml`.
 The layout was transcribed from the one set up in ZMK Studio, and a macOS mode was added on top.
-GitHub Actions ([`piantor-zmk.yml`](../../.github/workflows/piantor-zmk.yml)) builds the firmware on every change under `keyboards/piantor/`.
+GitHub Actions ([`piantor-zmk.yml`](../.github/workflows/piantor-zmk.yml)) builds the firmware on every change under `piantor-zmk/`.
 
 ## Layers
 
@@ -45,7 +45,7 @@ The board starts in **macOS mode**. ADJUST → `Linux` toggles Linux mode (it re
 | Ctrl + ← / → | Option + ← / → (jump word) | Ctrl + ← / → |
 | Ctrl + Bspc / Del | Option + Bspc / Del (delete word) | Ctrl + Bspc / Del |
 
-How it works: in macOS mode the Ctrl key sends **right** Cmd (`RGUI`). The mod-morphs in [`piantor_pro_bt.keymap`](config/piantor_pro_bt.keymap) only react to `RGUI`, so Cmd from the GUI thumb (left Cmd) is left alone.
+How it works: in macOS mode the Ctrl key sends **right** Cmd (`RGUI`). The mod-morphs in [`piantor_pro_bt.keymap`](piantor_pro_bt.keymap) only react to `RGUI`, so Cmd from the GUI thumb (left Cmd) is left alone.
 
 Keep macOS's own *Modifier Keys* setting at its defaults for this keyboard, or the two remaps stack.
 

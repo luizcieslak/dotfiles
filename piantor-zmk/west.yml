@@ -15,4 +15,4 @@ manifest:
       revision: 98c5a1181ff7db1f480f684f714126922d55b8f0
       path: keebart
   self:
-    path: config
+    path: piantor-zmk
