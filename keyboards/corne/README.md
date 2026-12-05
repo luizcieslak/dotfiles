@@ -1,0 +1,60 @@
+# Corne (wireless, ZMK)
+
+ZMK config for the Bluetooth Corne, ported from the Vial layout in [`crkbdv4.vil`](../../crkbdv4.vil).
+GitHub Actions ([`corne-zmk.yml`](../../.github/workflows/corne-zmk.yml)) builds the firmware on every change under `keyboards/corne/`.
+
+## Layers
+
+```
+Base (macOS by default)
+Tab   Q  W  E  R  T        Y  U  I  O  P  Bspc
+Shft  A  S  D  F  G        H  J  K  L  ;  '
+Ctrl  Z  X  C  V  B        N  M  ,  .  /  Shft
+   GUI/Alt  Num  Space     Shft/Ent  Sym  RAlt
+
+Num
+Tab   1  2  3  4  5        6  7  8  9  0  Bspc
+Shft  1  2  3  4  5        ←  ↓  ↑  →  -  =
+Ctrl  F1 F2 F3 F4 F5       F6 F7 F8 F9 F10 NUBS
+        Alt  ---  Space    Del  F11  F12
+
+Sym
+Tab   !  @  #  $  %        ^  &  *  (  )  Bspc
+Shft  1  2  3  4  5        6  7  8  9  0  `
+Ctrl  A-z [  ]  {  }       ←  ↓  ↑  →  \  PrtSc
+        ~   '   ---        ?   ---  "
+
+Adjust (hold Num + Sym)
+Boot  BT0 BT1 BT2 BT3 BT4      .  .  .  .  .  Boot
+Reset BTprv BTnxt . . BTclr    Linux . . . .  Reset
+.     .   .   .   .   USB/BLE  .  .  .  .  .  .
+```
+
+Esc is the `Q`+`W` combo (grave-escape: with Shift it types `~`).
+
+## macOS vs Linux
+
+The board starts in **macOS mode**. Adjust → `Linux` toggles Linux mode (it resets to macOS after a power cycle or deep sleep).
+
+| You press | macOS mode sends | Linux mode sends |
+|---|---|---|
+| Ctrl + C / V / T / W / L / F … | Cmd + … | Ctrl + … |
+| Ctrl + Tab (Shift for previous) | Ctrl + Tab | Ctrl + Tab |
+| GUI/Alt thumb (hold) + Tab | Cmd + Tab (app switcher) | Super + Tab |
+| Ctrl + ← / → | Option + ← / → (jump word) | Ctrl + ← / → |
+| Ctrl + Bspc / Del | Option + Bspc / Del (delete word) | Ctrl + Bspc / Del |
+
+How it works: in macOS mode the Ctrl key sends **right** Cmd (`RGUI`). The mod-morphs in [`corne.keymap`](config/corne.keymap) only react to `RGUI`, so Cmd from the GUI/Alt thumb (left Cmd) is left alone.
+
+Keep macOS's own *Modifier Keys* setting at its defaults for this keyboard, or the two remaps stack.
+
+## Differences from the Vial (v4, 46-key) layout
+
+- The four extra v4 keys moved: `[` `]` (plus `{` `}`) are on Sym, Esc is the Q+W combo, and F12/F5 are on Num.
+- RGB and encoder bindings were dropped. The wireless build has no underglow or encoder enabled.
+- Bluetooth profiles, bootloader, and reset were added on Adjust.
+
+## Flashing
+
+Download the `firmware` artifact from the latest workflow run. Double-tap reset on a half (or hold Num+Sym and press `Boot` on that half), then copy the matching `.uf2` onto the `NICENANO` drive.
+Keymap-only changes need just the left half. `settings_reset` clears Bluetooth pairings if a half stops pairing.
