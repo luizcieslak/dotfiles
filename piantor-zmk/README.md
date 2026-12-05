@@ -21,8 +21,8 @@ Ctrl  F1 F2 F3 F4 F5       F6 F7 F8 F9 /  \
 
 SYMBOL
 Tab   1  2  3  4  5        6  7  8  9  0  Bspc
-Shft  .  .  .  .  F12      .  {  }  .  \  `
-Ctrl  .  .  .  .  F12      .  {  }  .  \  `
+Shft  BT0 BT1 BT2 x   F12  .  {  }  .    \  `
+Ctrl  BT◀ BT▶ x   x   F12  .  {  }  RGB  \  `
         GUI  ---  Space    |    ---  AltGr
 
 ADJUST (hold Num + Sym)
@@ -31,7 +31,17 @@ Reset BTprv BTnxt . . BTclr    Linux  .   .    .    .  Reset
 .     .   .   .   .   USB/BLE  Studio RGB Brt- Brt+ Fx .
 ```
 
-`.` falls through to QWERTY (so Shift and Ctrl work on every layer). `Studio` unlocks ZMK Studio.
+`.` falls through to QWERTY (so Shift and Ctrl work on every layer), `x` does nothing. `Studio` unlocks ZMK Studio.
+
+## Bluetooth profiles
+
+Each profile remembers its own pairing, so pair each computer once on its own profile and then just switch:
+
+1. SYMBOL + `BT0`, then pair the Mac.
+2. SYMBOL + `BT1`, then pair Ubuntu.
+3. From then on, SYMBOL + `BT0` / `BT1` (or `BT◀` / `BT▶` to rotate) switches computers.
+
+`BTclr` (on ADJUST only) forgets the pairing of the *current* profile. That's why it's kept off the everyday layer. The light toggle (`RGB` on SYMBOL) is on the right hand, away from the Bluetooth keys.
 
 ## macOS vs Linux
 
