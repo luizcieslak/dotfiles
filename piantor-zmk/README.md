@@ -20,15 +20,15 @@ Ctrl  F1 F2 F3 F4 F5       F6 F7 F8 F9 /  \
         Alt  ---  Space    Del  ---  F12
 
 SYMBOL
-Tab   1  2  3  4  5        6  7  8  9  0  Bspc
-Shft  BT0 BT1 BT2 x   F12  .  {  }  .    \  `
-Ctrl  BT◀ BT▶ x   x   F12  .  {  }  RGB  \  `
+Tab   !   @   #   $   %    ^  &    *  (  )  Bspc
+Shft  BT0 BT1 BT2 x   F12  .  .    [  ]  \  `
+Ctrl  BT◀ BT▶ x   x   F12  .  RGB  {  }  \  `
         GUI  ---  Space    |    ---  AltGr
 
 ADJUST (hold Num + Sym)
 Boot  BT0 BT1 BT2 BT3 BT4      .      .   .    .    .  Boot
 Reset BTprv BTnxt . . BTclr    Linux  .   .    .    .  Reset
-.     .   .   .   .   USB/BLE  Studio RGB Brt- Brt+ Fx .
+.     .   .   .   .   USB/BLE  Studio RGB Brt- Brt+ Fx Hue+
 ```
 
 `.` falls through to QWERTY (so Shift and Ctrl work on every layer), `x` does nothing. `Studio` unlocks ZMK Studio.
@@ -42,6 +42,8 @@ Each profile remembers its own pairing, so pair each computer once on its own pr
 3. From then on, SYMBOL + `BT0` / `BT1` (or `BT◀` / `BT▶` to rotate) switches computers.
 
 `BTclr` (on ADJUST only) forgets the pairing of the *current* profile. That's why it's kept off the everyday layer. The light toggle (`RGB` on SYMBOL) is on the right hand, away from the Bluetooth keys.
+
+This file is the backup of the layout edited in ZMK Studio. After changing something in Studio, mirror it here so *Restore Stock Settings* (or a full reset) brings back the same layout.
 
 ## macOS vs Linux
 
