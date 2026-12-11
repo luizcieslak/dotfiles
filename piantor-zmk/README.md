@@ -56,6 +56,9 @@ The board starts in **macOS mode**. ADJUST → `Linux` toggles Linux mode (it re
 | GUI + Tab | Cmd + Tab (app switcher) | Super + Tab |
 | Ctrl + ← / → | Option + ← / → (jump word) | Ctrl + ← / → |
 | Ctrl + Bspc / Del | Option + Bspc / Del (delete word) | Ctrl + Bspc / Del |
+| Ctrl tapped once, then held + C / R / D … | Control + … (terminal interrupt, history search, exit) | — |
+
+Terminals need a real Control, which plain Ctrl doesn't send in macOS mode. Tap Ctrl once, then hold it and press the key. A normal hold stays Cmd.
 
 How it works: in macOS mode the Ctrl key sends **right** Cmd (`RGUI`). The mod-morphs in [`piantor_pro_bt.keymap`](piantor_pro_bt.keymap) only react to `RGUI`, so Cmd from the GUI thumb (left Cmd) is left alone.
 
