@@ -11,6 +11,8 @@
  *       Ctrl+Left/Right -> Opt+Left/Right (jump word)
  *     The GUI thumb sends LGUI, so GUI+Tab is Cmd+Tab (app switcher),
  *     same muscle memory as Super+Tab on GNOME.
+ *     Terminals need a real Control (Ctrl+C, Ctrl+R, Ctrl+D...): tap the
+ *     Ctrl key once, then hold it, and it sends LCTRL instead of Cmd.
  *   - Linux: toggle the LINUX layer (Adjust layer). It only puts a real
  *     LCTRL back on the Ctrl key. Nothing sends RGUI on Linux, so the
  *     morphs never fire there.
@@ -34,6 +36,14 @@
     };
 
     behaviors {
+        // Mac-mode Ctrl key: hold = Cmd (RGUI), double-tap-and-hold = real Control
+        mac_ctl: mac_ctrl_key {
+            compatible = "zmk,behavior-tap-dance";
+            #binding-cells = <0>;
+            tapping-term-ms = <200>;
+            bindings = <&kp RGUI>, <&kp LCTRL>;
+        };
+
         // Mac-only rewrites: RGUI is only ever sent by the Ctrl key in mac mode
         m_tab: mac_ctrl_tab {
             compatible = "zmk,behavior-mod-morph";
@@ -84,7 +94,7 @@
             bindings = <
   &m_tab     &kp Q  &kp W  &kp E  &kp R  &kp T        &kp Y  &kp U  &kp I      &kp O    &kp P     &m_bspc
   &kp LSHFT  &kp A  &kp S  &kp D  &kp F  &kp G        &kp H  &kp J  &kp K      &kp L    &kp SEMI  &kp SQT
-  &kp RGUI   &kp Z  &kp X  &kp C  &kp V  &kp B        &kp N  &kp M  &kp COMMA  &kp DOT  &kp FSLH  &kp RSHFT
+  &mac_ctl   &kp Z  &kp X  &kp C  &kp V  &kp B        &kp N  &kp M  &kp COMMA  &kp DOT  &kp FSLH  &kp RSHFT
                       &kp LGUI  &mo NUM  &kp SPACE    &kp RET  &mo SYM  &kp RALT
             >;
         };
